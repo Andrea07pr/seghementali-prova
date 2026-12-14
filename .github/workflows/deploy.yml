@@ -1,0 +1,27 @@
+name: Deploy seghementali-prova (test copy only)
+# Push-triggering is OFF on purpose (Andrea, 2026-12-14): this runs only when started by hand
+# from the Actions tab. To turn on auto-deploy later, add under "on:":  push: { branches: [main] }
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Safety check - only the test worker seghementali-prova
+        run: |
+          node safety-check.js
+          grep -q '^name = "seghementali-prova"$' wrangler.toml
+          ! grep -v '^#' wrangler.toml | grep -qiE 'manutenzionebici|contakm|a149719b-3194-4e10-a810-6fe99242cdbf|"seghementali-rides"|route|custom_domain|seghementali\.cc'
+      - name: Build and smoke test
+        run: node build.js && node test/smoke.mjs
+      - name: Deploy seghementali-prova
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Missing repo secret CLOUDFLARE_API_TOKEN"; exit 1; fi
+          npx --yes wrangler@4 deploy --name seghementali-prova

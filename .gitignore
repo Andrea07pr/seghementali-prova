@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+.wrangler/
+dist/
+backups/
+.secrets.local
+*.local
+.env
+.env.*
+.dev.vars*
+src.zip
+.claude/
+
+# file veri di prova (contengono il tuo percorso GPS)
+test/fixtures/

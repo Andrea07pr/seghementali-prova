@@ -1,0 +1,24 @@
+# TEST COPY of SegheMentali.cc. Must NEVER point to the original worker "manutenzionebici",
+# its D1 "contakm" (a149719b...) or its R2 bucket "seghementali-rides". No routes / custom domains: workers.dev only.
+preview_urls = false
+name = "seghementali-prova"
+main = "dist/worker.js"
+compatibility_date = "2026-11-19"
+workers_dev = true
+no_bundle = true
+keep_vars = true
+find_additional_modules = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "seghementali-prova"
+database_id = "4b1865ca-e129-4c78-a5b3-493b7d35f4a5"
+
+# No cron in the test copy: the background Strava download / KOM reader stays only in the original
+# (saves Strava rate limits and the account-wide free R2 quota).
+[triggers]
+crons = []
+
+[[r2_buckets]]
+binding = "RIDES"
+bucket_name = "seghementali-prova-rides"

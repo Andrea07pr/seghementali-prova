@@ -1,0 +1,39 @@
+Before doing anything in this project, read LEGGIMI_PER_AI.md and follow it.
+Key rules:
+- Always reply to the owner in English, even when he writes in Italian (the app's text stays Italian).
+- Never change code without asking first. Wait for "vai" / "ok" / "go".
+- After a change run `node build.js` (must print OK).
+- Never deploy and never ask about deploying. Only when he explicitly says "deploy" / "fai il deploy", run `npm run deploy`.
+- Never print or ask for passwords/tokens.
+
+Backup:
+- When he says "backup" / "fai il backup", run: npx wrangler d1 export seghementali-prova --remote --output backups/contakm-$(date +%Y-%m-%d_%H%M).sql
+- This is a REAL backup of the live database. No password needed (Wrangler is already logged in).
+- Never create fake/mockup backups. If a command fails, show the error and stop.
+- backup.mjs needs the app password: do not run it yourself, tell him to run `node backup.mjs` in the terminal.
+
+Test server:
+- When he says "server di prova" / "test server", run `node build.js` then `node test/server.mjs`.
+- Tell him the address it prints and the test password `prova123`.
+
+Restore (DANGEROUS: overwrites live data):
+- Only when he explicitly says "restore" / "ripristina". Never suggest it yourself.
+- Restore ONLY from .sql files in backups/ (made with wrangler d1 export). Never from .json files.
+- If he doesn't name the file, list the .sql files in backups/ and ask which one. Wait.
+- Before anything, make a fresh backup (see Backup) and show him its file name.
+- Then ask him to confirm by writing "sì, ripristina". Wait.
+- Restore steps:
+  1. npx wrangler d1 execute seghementali-prova --remote --command "DROP TABLE IF EXISTS docs; DROP TABLE IF EXISTS kv; DROP TABLE IF EXISTS rawin;"
+  2. npx wrangler d1 execute seghementali-prova --remote --file backups/<file>.sql
+- If any command fails, show the error and stop. Do not retry or improvise.
+
+# Comandi rapidi (usa ESATTAMENTE questi, non cercare alternative)
+- "build" / "compila": run `node build.js` and report the last line.
+- "run local test" / "avvia test": run `node build.js && node test/server.mjs`. The server NEVER ends by itself: this is normal. As soon as it prints "Test server ready", stop waiting, tell the owner to open http://localhost:8787 (password prova123), and do nothing else.
+- "backup": tell the owner to run `node backup.mjs` himself (it asks for his password).
+- "backup" / "fai un backup": run `node backup.mjs` and report the file name it printed.
+- "lista backup" / "mostra i backup": run `node backup.mjs lista` and show the list to the owner.
+- "ripristina" / "restore": run `node backup.mjs ripristina <file or ultimo>` WITHOUT --conferma, show the owner what it prints, ask "confermi?", and ONLY after he says yes run it again with `--conferma`. Never restore without his yes.
+- The backups/ folder contains his real data: never open, edit or delete files there.
+
+# TEST COPY: this folder is seghementali-prova (see LEGGIMI_PROVA.md). Never use contakm or manutenzionebici here.

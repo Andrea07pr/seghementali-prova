@@ -1,0 +1,43 @@
+/* ===== Analisi power meter (modulo indipendente: usa --card/--ink/--muted/--line se ci sono) ===== */
+.pma{--pc:var(--card,#fff);--pi:var(--ink,var(--fg,#1c1f1d));--pm:var(--muted,var(--mut,#6b706c));--pl:var(--line,#e2e0d9);color:var(--pi);max-width:none;margin:0;padding:8px 10px 40px}
+.pma h2{margin:0;font-size:20px}.pma h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pma h4{margin:12px 0 4px;font-size:14px}
+.pma-head{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.pma-box{background:var(--pc);border:1px solid var(--pl);border-radius:12px;padding:12px;margin:0 0 10px}
+.pma-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pma-btn{border:1px solid var(--pl);background:transparent;color:inherit;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.pma-btn.on,.pma-pri{background:var(--pi);color:var(--pc);border-color:var(--pi)}
+.pma-in{border:1px solid var(--pl);background:transparent;color:inherit;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;min-width:0}
+input.pma-in{flex:1 1 160px}
+.pma-s{color:var(--pm);font-size:12.5px;margin:6px 0}
+.pma-err{color:#e5484d}
+.pma-src{border-top:1px solid var(--pl);padding:8px 0 4px;display:grid;gap:5px}
+.pma-x{margin-left:auto;border:0;background:none;color:var(--pm);font-size:20px;cursor:pointer;line-height:1}
+.pma-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.pma-ck{font-size:13px;display:flex;gap:4px;align-items:center}
+.pma-al span{font-size:12.5px;flex:1 1 100%}
+.pma-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:3}
+.pma-seg{display:flex;gap:2px}
+.pma-ch{background:var(--pc);border:1px solid var(--pl);border-radius:12px;padding:8px 10px 4px;margin:0 0 8px}
+.pma-cht{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;margin-bottom:4px}
+.pma-lg{display:inline-flex;align-items:center;gap:4px;color:var(--pm);font-size:12px}.pma-lg i{width:12px;height:3px;border-radius:2px}
+.pma-plot{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair;margin-left:34px}
+.pma-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pma-plot path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.pma-yl{position:absolute;right:calc(100% + 4px);transform:translateY(-50%);font-size:10.5px;color:var(--pm);white-space:nowrap}
+.pma-gl{position:absolute;left:0;right:0;border-top:1px solid var(--pl)}
+.pma-zero{position:absolute;left:0;right:0;border-top:1px dashed var(--pm)}
+.pma-cur,.pma-fix{position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--pi);display:none;pointer-events:none}
+.pma-fix{border-left:2px solid #e5484d}
+.pma-lab{position:absolute;top:2px;display:none;background:var(--pc);border:1px solid var(--pl);border-radius:6px;padding:2px 6px;font-size:11.5px;pointer-events:none;white-space:nowrap;z-index:2}
+.pma-lab span{color:var(--pm);margin-right:6px}.pma-lab b{margin-right:6px}
+.pma-selr{position:absolute;top:0;bottom:0;display:none;background:rgba(47,127,208,.18);pointer-events:none}
+.pma-xax{position:relative;height:16px;margin-left:34px;font-size:10.5px;color:var(--pm)}
+.pma-xax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.pma-r{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--pl);font-size:13.5px}
+.pma-r span{color:var(--pm);display:flex;align-items:center;gap:5px}.pma-r b{text-align:right;font-weight:600}
+.pma-r.sec{font-size:12.5px}
+.pma-lk{border:0;background:none;color:#2f7fd0;text-decoration:underline;cursor:pointer;font:inherit;padding:0 2px}
+.pma-how{margin-top:8px;font-size:13.5px}.pma-how ol{margin:6px 0 0;padding-left:20px}.pma-how li{margin:3px 0}
+@media (max-width:520px){.pma-r{flex-direction:column;gap:1px}.pma-r b{text-align:left}}
+.pma-corr{border:2px solid var(--pi)}.pma-big{font-size:16px;margin:6px 0}.pma-num{width:90px}
+.pma-in option{background:var(--pc);color:var(--pi)}

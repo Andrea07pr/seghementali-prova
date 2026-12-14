@@ -1,0 +1,205 @@
+SegheMentali.cc — version 2026-11-24 (handoff from Claude)
+Same code as the live version "21/11 ore 16:30" (Contakm), only the visible app name changed to "SegheMentali.cc".
+Live site: https://manutenzionebici.andrea07pr.workers.dev  (Cloudflare Worker "manutenzionebici", D1 database "contakm")
+2026-11-25: new logo (header, login page, browser tab icon /favicon.svg, iPhone icon /apple-touch-icon.png).
+2026-11-25: full backup/list/restore with backup.mjs (wrangler); «Importa backup (JSON)» button in Bici → Archivio.
+2026-11-28: activity rename (✎ next to the name), total time tile, top speed on the speed chart, new «Disaccoppiamento» tab (Pw:HR like intervals.icu).
+2026-11-28: zoom on a section of the activity charts (drag, or 🔍 Seleziona tratto) with section stats; same on Disaccoppiamento. Analisi rebuilt: header + ⚙ settings row + map + profile + customisable tabs (presets removed), weather and road surface load by themselves.
+2026-11-28: Analisi settings show the estimated time and an A/B comparison of two setups (bike, weight, FTP, intensity).
+- Analisi, confronto: A e B affiancati (impostazioni + risultato sotto ogni colonna). Nuova modalità "Stesso tempo → watt": scegli un tempo obiettivo e vedi i watt che servono con A e con B (W/kg, % FTP, NP, fattibile?), con il profilo di potenza A/B lungo il percorso.
+- Confronto: bottone 🔗 "Stessi watt, sforzo e FTP" (B usa come vai, watt, tipo di uscita e FTP di A; spento li scegli diversi). Nuova scelta "Uscita: Da solo / Granfondo · in gruppo" (in gruppo conta la scia in pianura) anche nelle impostazioni normali. Grafico del profilo di potenza: col mouse o toccando leggi km, quota, pendenza, watt, velocità e tempo di A e B.
+- Apple Watch: quando la stessa uscita c'è anche su Strava, la copia del Watch viene eliminata davvero (e non torna con l'import). Fatto anche sui vecchi doppioni, tranne quelli dove avevi scelto "Tieni Apple" o "Tienile tutte e due".
+- Confronto: il grafico "Profilo potenza e velocità" (A e B) c'è in tutte e due le modalità. Si ingrandisce come gli altri: trascina col mouse o usa 🔍 Seleziona tratto; sopra vedi tempo, watt e velocità di A e B solo in quel tratto. ↺ Tutto il percorso per tornare indietro.
+- Nuovo design 2026: sfondo bianco, forme tonde, bottoni a pillola, accento arancio→rosa del logo, riquadri (tiles) colorati, testata in vetro fissa in alto. Tema scuro aggiornato con gli stessi colori. Tutte le funzioni e impostazioni invariate.
+- Ordine: niente più riga di bottoni sopra la pagina Attività. In alto nella testata: "+" arancione per aggiungere un'uscita da file, pillola con l'ora dell'ultimo aggiornamento (tocca ↻ per aggiornare), ⤓ esporta CSV, ✎ personalizza. La riga sotto compare solo se c'è un messaggio (sincronizzazione in corso, errori). Controlli del calendario raccolti in una scheda. Tutto ciò che è selezionato ha l'effetto arancio luminoso.
+- Icona per la schermata Home dell'iPhone rifatta: sfondo pieno (prima gli angoli trasparenti diventavano neri), più manifest e titolo "SegheMentali" per aprirla come un'app.
+- Zoom della pagina bloccato sul telefono (niente pizzico o doppio tocco che ingrandisce la pagina, niente zoom quando scrivi in una casella). Mappe e grafici mantengono il loro zoom.
+- Salute: nei grafici c'è il numero sopra ogni punto quando i punti sono pochi (settimana, ultimi 14 giorni…); il massimo è evidenziato in arancio e il minimo in scuro. Nei grafici fitti (battito del giorno minuto per minuto, mese, anno) solo ▲ massimo e ▼ minimo.
+- Grafici più morbidi e moderni ovunque (linee curve, sfumature sotto le linee, griglia leggera, etichette col font dell'app). Curva di potenza in arancio con il meglio del periodo tratteggiato; disaccoppiamento con linee morbide. Numeri con un font moderno al posto di quello da macchina da scrivere. Lista delle uscite rifatta: data in un riquadro arancio, titolo in evidenza, km/tempo/D+ in pillole, potenze come pillole morbide (record in arancio).
+- Analisi → Fondo: "🗺 Colora il percorso sulla mappa" colora il percorso per fondo o per tipo di strada; toccando una voce (es. Ghiaia, Strada bianca) solo quella resta colorata e luminosa, il resto diventa grigio; ritocca per tornare a tutte le voci; "↺ Torna alla mappa di prima" rimette i colori di prima. Anche la legenda sotto la mappa è cliccabile.
+- Mappa grande con pannello a lato (pc) o fissa in alto (telefono, 📌 per sbloccarla) in Attività e Analisi: schede Salite · Segmenti · Fondo · Strade · Grafici. Toccando una salita o un segmento si illumina sulla mappa (il resto grigio) e la mappa ci zooma. Grafici nel pannello: scegli quanti vuoi.
+- Attività → scheda Segmenti: tutti i segmenti Strava dell'uscita con tempo, velocità, W, FC, VAM e confronto col tuo record (🏆 record, 2°/3° tempo, +tempo dal record con barre). Da ogni segmento: Analizza nei grafici, Apri in Analisi, Salva nell'archivio, ☆ Preferito.
+- Preferiti: stella ☆ anche sui segmenti (archivio segmenti, Analisi, pagina attività); nuova scheda Analisi → ⭐ Preferiti con percorsi e segmenti preferiti; filtro "⭐ Solo preferiti" nell'archivio percorsi.
+- Tema scuro: lista uscite con meno arancione (data in riquadro neutro, record in grigio con ★ dorata).
+- Pagina attività: niente più grafici doppi in fondo; tutto nella scheda 📈 Grafici accanto alla mappa (Seleziona tratto, Tempo/Distanza, ↺ Tutta l'uscita, statistiche del tratto). "Analizza nei grafici" da salite e segmenti apre quella scheda.
+- Tocca un punto di un grafico: resta fissato sulla mappa (📍 con i valori) e segnato su tutti i grafici. Per toglierlo tocca il 📍 sulla mappa (o "📍 Togli il punto", o Esc).
+- Segmenti dell'uscita: "📜 Tutti i tuoi passaggi" (Strava a pagamento) con filtro per bici, ordine più recenti/più veloci, grafico dei tempi negli anni; "⚔️ Confronta" con qualsiasi passaggio (o "Confronta col record"): distacco metro per metro, velocità/potenza/pendenza/FC/cadenza/quota sovrapposte, parziali ogni 10% con pendenza e watt, due puntini sulla mappa (oggi e l'altra uscita nello stesso istante). Worker: aggiunto /segment_efforts alle richieste Strava permesse.
+- Attività e Analisi: intestazione più compatta (numeri in una riga), la mappa parte più in alto.
+- Uscite col Karoo: nuova scheda ⚙️ AXS accanto alla mappa (dal FIT originale su intervals.icu): cambiate dietro/davanti e all'ora, corone e pacco pignoni letti dal file, barre di corone e pignoni e griglia di ogni rapporto con tempo / distanza / potenza media / cadenza / velocità, rapporti incrociati segnati, tocca un rapporto per vederlo illuminato sulla mappa, grafico del rapporto nel tempo con potenza e quota, batterie dei sensori; sospensioni (Flight Attendant) e pressioni gomme quando ci sono. "Rapporto" anche nei 📈 Grafici e come colore della mappa. Worker: permesso il download del file originale da intervals.icu.
+- Nuova scheda 🎯 Allenamento (uscite con potenza): legge dal calendario di intervals.icu l'allenamento di TrainerRoad di quel giorno (abbinato da intervals o per data/nome), ricava i passi dal testo (rampe, "between 192-196", "3x1 minute", serie con recupero), trova da solo dove inizia l'allenamento nell'uscita (ignora il riscaldamento extra e il rientro) e dove iniziano/finiscono davvero gli sforzi. Mostra: esecuzione totale in % (verde a target o sopra, rosso sotto), % per ogni sforzo con potenza, durata, tempo nel range, FC e cadenza, grafico con le fasce del piano, ripetute a confronto, istruzioni originali. Avvisa se l'uscita non corrisponde al piano. Tocca uno sforzo: si illumina sulla mappa e i grafici zoomano. Worker: permesso leggere il calendario di intervals.icu.
+- AXS: tocca una corona (es. 35 o 48) e sul percorso si illumina dove l'hai usata; anche "Colore: Corona" sulla mappa. 🎯 Allenamento spostato nelle schede sotto la mappa (più spazio).
+- 🎯 Allenamento: sul grafico passa col mouse (o tocca) e vedi tempo, watt, FC, cadenza e quale sforzo è; il punto si vede anche sulla mappa. Un tocco fissa il 📍 (sul grafico e sulla mappa), ritocca per toglierlo. Toccando uno sforzo della lista si illumina anche sul grafico (incorniciato, il resto velato).
+- 🎯 Allenamento, «Ogni sforzo» più chiaro: a sinistra «Da fare» (es. 198–201 W per 5–8 min), a destra «Fatto» (es. 216 W per 8 min 20 s) con quanti watt sopra/sotto il target e se è durato di più o di meno; % «del target» a destra.
+- 🎯 Allenamento: tolto il grafico «Ripetute a confronto» (bastano la lista e il grafico in alto).
+- Bici: nuovo riquadro «Set di ruote» (se la bici ha 2+ set): mostra quale è ⭐ Standard e, sugli altri, il bottone «⭐ Rendi questo set standard» per cambiare lo standard quando vuoi (le uscite già scelte con 🔧 non cambiano).
+- Telefono: le finestre (🔧 cosa montava la bici, modifica componente…) ora stanno sempre sopra la mappa fissata in alto e sopra la mappa a tutto schermo.
+- Prima pagina: i 4 anelli di Salute stanno sempre su una riga (anche sul telefono). Con ✎ Personalizza scegli cosa mostra ogni anello (sonno, passi, km, ore in piedi, HRV, FC a riposo, calorie, peso…).
+- Prima pagina: anelli di Salute senza riquadro intorno, numero e testo ora centrati nel cerchio.
+- Attività: barra del periodo compatta (G S M A ∞, ‹ periodo ›, ⟲ torna al periodo attuale) e bottone ⚙ Filtri che apre un riquadro sopra la pagina (tipi, cerca, calendario/lista, Km/Ore/D+).
+- Computer come telefono: testata con ⋯ (comandi e tema nel menu a tendina) e barra dell’uscita con ⋯ per le altre azioni.
+- Attività: sul telefono la barra del periodo va su due righe; ⟲ e filtro (icona a imbuto) sono bottoni tondi uguali alle frecce.
+- Attività › Settimana: vista lista solo i giorni con uscite; vista calendario con riquadri colorati per tipo (strada, gravel, MTB, e-bike, virtuale), nome, km, tempo, dislivello, potenza; sul telefono i giorni uno sotto l’altro.
+- Attività: sul telefono ora, nome e pulsanti Strava/download sulla stessa riga (nome accorciato con … se troppo lungo); bici sotto.
+- Attività: nuova scheda «🏆 Record» (potenza storica e 30 giorni, distanza, dislivello, velocità media oltre 10 km) al posto dei badge sotto il titolo. Sul telefono: settimana → tocchi l'uscita e si apre; Salite/Segmenti/Fondo/Grafici aprono una schermata mappa + sezione (✕ Chiudi); schede in fondo su max due righe. Mappa: pulsante «↺ Percorso» per tornare al percorso normale.
+- Record: velocità massima e tratti più veloci (10/20/30/40/50 km, 60 miglia, 100 km, 100 miglia, 200 km), storici e 30 giorni, anche per potenza, distanza, dislivello (dati velocità letti in background, salvati in sb/y_YYYY). Telefono: pulsante ＋ accanto a Normale/Topografica/Satellite apre mappa + sezioni. Confronto segmento: cadenza tra i grafici (solo se c'è il sensore) e stato delle sospensioni dal FIT del Karoo.
+- Dettaglio uscita: barra senza riquadro su PC; ‹ › per passare all'attività precedente/successiva (PC e telefono); su PC «Apri su Strava» a destra, le altre azioni dietro ⋯ a sinistra.
+- Lista attività: si apre toccando tutta la riga dell'uscita. Barra dell'uscita: ‹ › a sinistra; a destra Analisi (senza icona), Strava e ⋯; su telefono tutto in una riga.
+- Salite: colori della pendenza come Hammerhead Karoo (<2 verde scuro, 2–5 verde, 5–8 giallo, 8–11 salmone, 11–14 arancio, 14–20 rosso, >20 viola).
+- Telefono: barra dell'uscita più compatta (Strava sempre dentro lo schermo); tolta l'icona 📐 da «Apri in Analisi» dei segmenti.
+- Salite: passando o toccando il profilo della salita si vede il punto sulla mappa (con km, quota e pendenza), come negli altri grafici.
+- Attività: grafici «Sovrapposti» — quota, velocità, FC, potenza… tutti nello stesso riquadro, quanti vuoi (interruttore Separati/Sovrapposti).
+2026-11-29 offline: dati uscite salvati in D1 (kv st:…), service worker /sw.js per usare l'app offline; grafici su Distanza di default, media pendenza
+2026-11-29 Archivio: «Scarica tutte le uscite» in background sul server (cron 5 min, 30/giro, max 900/giorno), riprende da dove era rimasto; il telefono copia le uscite salvate per l'offline
+2026-11-29 salite: soglia piatti 500 m; mappa salita colorata per pendenza sfumata; download R2 10 corse per giro
+2026-11-29 · Attività ⋯ → «📅 Piano intervals»: dal 10/09/2026 non legge più gli allenamenti del calendario intervals.icu (infortunio); si sceglie il giorno da cui ricominciare.
+2026-11-29 R2: query statistiche account corretta; R2 fermo se statistiche mancanti >1 giorno; download fermo + banner rosso oltre 50%
+2026-11-29 · Allenamento: domanda «Hai seguito…?» (No = lo dimentica); senza lap o con lap diversi dal piano non lo propone. Lap: tocca un lap per vederlo sulla mappa e le sue statistiche.
+2026-11-29 Archivio: stima tempo rimanente del download
+2026-11-29 · Allenamento: legge gli over-under e i recuperi tra i blocchi; abbina il piano ai lap del Karoo (salta lap garage, «pronto a spingere?», dopo il defaticamento; unisce lap premuti per sbaglio). Se i lap non somigliano al piano: ⚠ «piano probabilmente sbagliato, controlla».
+2026-11-29 · Allenamento: legge i recuperi «with N minutes recovery/rest/easy between», trova lo sforzo anche spezzato in tanti lap (fino a 6), voto solo sul main set, soglia 60%, senza watt = saltato.
+2026-11-29 · Allenamento: tempo sforzi main set ±20%; se il piano non corrisponde mostra il main set riconosciuto dai lap; riscaldamento/defaticamento; FC: salita a ogni ripetuta, calo nei recuperi, calo negli under degli over-under.
+2026-11-29 · Allenamento: etichetta tipo (Steady·zona / Over-under / VO2max, zone TrainerRoad); lettura piani: «Main Set:» con lo sforzo sulla stessa riga, ore+minuti, recuperi a intervallo (4-4.5 min) e «rest between sets», righe con «after last set»; sforzi a intervallo di durata; sforzi lunghi (≥40 min) anche più lunghi; riscaldamento senza lap suo.
+2026-11-29 · Ricerca attività: trova anche il nome dell’allenamento del calendario intervals.icu (es. «Plaski»).
+2026-11-29 · Allenamento: uscita lunga (≥75 min) in endurance/tempo = un solo sforzo regolare (i lap premuti a caso non contano).
+2026-11-29 · Allenamento: tabella «Fase per fase» in ordine (riscaldamento, ripetuta, recupero, …, defaticamento) con watt, FC e calo FC.
+2026-11-29 · Allenamento: tolti «prima/dopo» dal riquadro in alto; differenze di FC colorate (rosso sale, verde scende).
+2026-11-29 · Lista attività: etichetta tipo di uscita accanto al luogo (dal titolo: Granfondo/Gara/Uscita di gruppo; dall'allenamento riconosciuto quando apri l'uscita); ⋯ → «🏷 Tipo di uscita» per cambiarla.
+2026-11-29 · Etichette: «Steady Endurance», «Steady Sweetspot»…
+2026-11-29 · Mappe percorsi (Archivio, Preferiti): traccia disegnata seguendo le curve (fino a ~4000 punti) invece di un punto ogni 60 m; i percorsi già salvati si ridisegnano da soli.
+2026-11-29 · Attività → Filtri: «Allenamento» Tutte / Con / Senza / per tipo (con quante uscite).
+2026-11-29 · Lista attività: tolta l'icona 🏋️ davanti al nome dell'allenamento.
+2026-11-29 Download R2: a fine giro riprova una volta le uscite saltate
+2026-11-29 · Mappa di Analisi e delle uscite: traccia che segue le curve (fino a ~4000 punti + punti per i colori) invece di ~900 punti a passo fisso.
+2026-11-29 · Allenamento automatico: «Esamina le uscite» (Attività → Filtri) legge i lap di tutte le uscite in bici con potenza (Karoo dal file di intervals.icu, le altre da Strava con pausa a 60/15 min e stop a 600/giorno); senza piano o se i lap non somigliano al piano = riconosciuto dai lap (nome del piano nascosto, scritto «riconosciuto automaticamente», nessuna %); niente domanda «l'hai fatto?»; lap senza struttura = nessun allenamento; pochi lap sotto soglia o uscita lunga regolare senza piano = «Endurance»; Solo ride = TSS fatto vs suggerito.
+2026-11-29 · Esamina le uscite: solo uscite dal 1/3/2025; in Archivio «mancano N (da Strava X, dal Karoo Y)».
+2026-11-29 · Tutto da solo: «Esamina le uscite» parte da sé (all'apertura, ogni 2 min se ci sono uscite nuove); il download R2 riparte da solo quando arrivano uscite nuove (non se spento a mano o fermato per i limiti).
+2026-11-29 · Bici: lattice con un contatore per bici o per set di ruote, dividibile in anteriore/posteriore e riunibile; set di ruote rinominabili (es. «OEM», «Oquo»), nuovo set senza «Set A/B»; riquadro lattice ordinato. Attività/Analisi: telefono in orizzontale = mappa a sinistra e salite/segmenti/grafici a destra.
+2026-11-29 · Confronto: passando sul grafico del distacco, sulla mappa accanto ai due puntini compare un riquadro con metri, distacco e valori (messo dove copre meno percorso, puntini e pulsanti). Bici: componenti in vista Compatte di serie.
+2026-11-29 · Allenamento riconosciuto dai lap: in «Fase per fase» ogni ripetuta over-under mostra sotto le sue righe Over 1, Under 1, … (durata, watt, FC, cadenza); titolo «Main set: 5 × (3 × 2′ over / 2′ under)». Non serve riesaminare le uscite.
+2026-11-29 · Allenamenti: watt e FC colorati rispetto alla fase precedente dello stesso tipo (over con over, under con under, ripetuta con ripetuta, nel piano stesso target): watt su di oltre 2 W = verde, giù = rosso; FC giù anche di 1 bpm = verde, su = rosso. Recuperi e defaticamento: calo FC a 1 min, 2 min e a fine fase.
+2026-11-29 · Calo FC nei recuperi e nel defaticamento: si parte dal picco (ultimi 20 s dello sforzo + primi 30 s del recupero), non più dalla fine dello sforzo.
+2026-11-29 · Bug: nelle uscite del Karoo i lap di Strava erano messi sui campioni sbagliati (indici di Strava sui dati del Karoo) → fasi, recuperi e calo FC spostati. Ora i lap sono messi al loro orario.
+2026-11-29 · Calo FC dal picco nei recuperi e nel defaticamento: 30 s, 1 min, 2 min e fine fase.
+2026-11-29 · Calo FC: parte dalla fine del lap più vicino al confine dello sforzo (tempi dei lap, non i watt).
+2026-11-29 · Uscite Karoo: i lap si leggono dal file FIT originale (inizio/fine vera di ogni lap) e il file viene allineato ai dati mostrati confrontando i watt secondo per secondo; così fasi, recuperi e calo FC usano i tempi veri dei lap.
+2026-11-29 · Uscite Karoo: se il file FIT non arriva, i lap di Strava vengono allineati ai watt del Karoo (il 5/8 i dati erano sfasati di 52 s); in «Fase per fase» c'è scritto da dove vengono i tempi dei lap.
+2026-11-29 · REGOLA una fonte per attività: uscite Karoo = dati e lap tutti dal file FIT (niente Strava, niente allineamenti sui watt); senza FIT o senza lap = tutta l'attività da Strava. Segmenti Strava sulle uscite Karoo solo se distanza (±2%), dislivello (±10%, min 3 m) e watt (±3%, min 5 W) combaciano. Piano TrainerRoad solo se i lap lo confermano (80% degli sforzi, nessun lap diviso a metà), tempi dai lap; altrimenti il piano non si usa. Le 97 uscite segnate «piano seguito» vengono riesaminate da sole.
+2026-11-29 · Lap di Strava messi per orario (inizio lap + durata) invece che per numero di campione; in «Fase per fase» c'è scritto perché il file del Karoo non è stato usato.
+2026-11-30 · Over-under riconosciuto dai lap: over e under si alternano sempre (mai due uguali di fila), stesso ordine in tutte le serie, scelto dalla maggioranza dei lap (pari = si parte con under). Un lap che non centra il target resta al suo posto.
+2026-11-30 · Riconoscimento dai lap: un blocco iniziale/finale lungo molto diverso (±50%) dalle serie diventa riscaldamento/defaticamento; se almeno metà delle serie è over-under, lo sono tutte.
+2026-11-30 · Fasi over-under: i colori di watt/FC confrontano con la stessa fase della serie precedente (Under 1 con Under 1, Over 2 con Over 2).
+2026-11-30 · Endurance = più del 66% del tempo in movimento in Z2 (56–75% FTP), lap e piano non contano se non è chiaramente un allenamento a ripetute. Prima bastava NP < 85% FTP con pochi lap (sbagliato per i giri liberi).
+2026-11-30 · Allenamento dai lap: attivazioni nel riscaldamento, serie (recuperi lunghi tra le serie, «2 × (3 × 2′30″ / 5′) · 10′ tra le serie»), defaticamento col lap che chiude vicino a un multiplo di 15′.
+2026-11-30 · Colori delle fasi (watt, FC media, FC min e max separati): confronto con la fase dello stesso tipo prima nella serie; la prima della serie con la prima della serie prima. Senza serie: niente colori.
+2026-11-30 · «via intervals.icu» è un link all'attività. Uscita aperta prima che l'elenco del Karoo fosse pronto: appena riconosciuta, si ricarica dal file del Karoo.
+2026-11-30 · Esamina le uscite: il tempo in movimento viene dalla stessa fonte dei lap (file del Karoo o Strava), mai mescolati.
+2026-11-30 · Record: distanza e dislivello confrontati con tutte le uscite in bici (velocità solo stesso tipo). Coppa accanto al nome: oro = record di sempre (anche potenza) o PR Strava (dalle nuove uscite), argento = record 30 giorni.
+2026-11-30 · Calendario settimana: le uscite al chiuso salvate da Strava come «Ride»/«GravelRide» (senza luogo e senza dislivello, o con MyWhoosh/Zwift/Rouvy/indoor/rulli nel nome) prendono il colore delle virtuali.
+2026-11-30 · Calendario mese: sotto ogni giorno una barretta per uscita, con lo stesso colore per tipo della vista settimana.
+2026-11-30 · Calendario mese: la casella del giorno prende il colore del tipo di uscita (divisa se tipi diversi); tolta la legenda; interruttore Km/Ore/Dislivello sopra la griglia; su desktop nomi delle attività nelle caselle, casella settimana con km, ore, dislivello e numero di uscite.
+2026-11-30 · Calendario settimana: casella del giorno colorata come nel mese, pillola del tipo (Strada/Gravel/MTB/E-bike/Virtuale), numeri grandi come le schede; mese su desktop: caselle tutte uguali, pillola del tipo.
+2026-11-30 · Attività → Nascoste ed eliminate: pulsante «Elimina per sempre» che toglie l'uscita dal cestino (non si può più ripristinare e non rientra con la sincronizzazione).
+2026-11-30 · Calendario settimana e mese: toccando un'uscita dentro un giorno si apre quell'uscita (toccando il resto della casella si apre il giorno).
+2026-11-30 · Calendario: toccando un giorno con una sola uscita si apre direttamente l'uscita; con più uscite si apre il giorno.
+2026-11-30 · Grafici dell'uscita: punto e valore del minimo e del massimo su ogni grafico.
+2026-11-30 · Statistiche › Quota: pendenza massima in salita (su 15 m di strada) e in discesa (su 40 m).
+2026-12-01 · Lap e segmenti salvati nell'archivio R2 (identici a Strava) e copiati su ogni dispositivo per l'offline; zone/FTP tenute 1 giorno sul dispositivo; aprendo un'uscita non si scarica più da Strava.
+2026-12-01 · Nuova pagina «Dati e backup» (⋯ nella prima pagina): stato Strava/archivio/dispositivo, richieste Strava, consumi R2, spazio sul dispositivo, controllo nuove uscite, backup e ripristino. Contatori tolti da Bici › Archivio.
+2026-12-01 · Archivio lap e segmenti: 20 uscite ogni 5 minuti invece di 10.
+2026-12-01 · Dati e backup: in cima una barra per ogni lavoro in corso (Strava, Cloudflare, dispositivo, allenamenti) oppure «Tutti i processi completati».
+2026-12-01 · Lap e segmenti salvati solo per le uscite dal 1/3/2025.
+2026-12-01 · Analisi power meter (⋯ nell'attività): 2–3 file/link Strava, allineamento auto o a mano, grafici sovrapposti/elenco, errore medio/punto/area, deriva, temperatura, picchi, ritardo, cadute, slope AXS, sinistra/destra. Modulo a sé in src/pma/. Attività: riquadro Bilanciamento S/D, misuratore usato, «Correggi potenza (slope)» (vale anche per migliori potenze ed eFTP).
+2026-12-01 · Attività: nuova scheda «Analisi potenza» (dati di potenza della sola uscita, senza confronti) accanto a Statistiche, Lap, Allenamento.
+2026-12-01 · Analisi potenza: legge il bilanciamento sinistra/destra dei FIT Karoo (Assioma) e corregge efficacia di coppia/fluidità (campi invertiti).
+2026-12-01 · Analisi potenza (attività): dati sopra i grafici, tolta temperatura, aggiunta quota, grafici sovrapponibili
+01/12/2026 – Pagina iniziale: tasto «Analisi misuratore» (confronto due file, su mobile nel menu); calendario mese: velocità media di ogni uscita
+01/12/2026 – Calendario mese: watt massimi accanto ai watt medi
+01/12/2026 – Scheda Analisi potenza dell'attività: grafici potenza sinistra e destra al posto della potenza (se il file ha il bilanciamento S/D)
+02/12/2026 – Carica su Strava anche le uscite da file e quelle senza GPS (rullo): si invia un file TCX con watt, cuore, cadenza e distanza
+2026-12-02 — file uploaded to Strava stays the ride's data (auto attach); laps: file first, else Strava, else none (rides from 02/12/2026 only)
+2026-12-03 — periodo personalizzato: tocca il titolo del periodo (Attività, Salute, usura bici, Potenza); le frecce spostano della stessa durata
+2026-12-03 — Potenza diventa Record: schede Potenza, Riding (record in bici, salite, filtri tipo/bici/periodo) e Salute (record di salute, filtro periodo)
+2026-12-03 — Record: più statistiche in bici (5 e 140 km, Imprese, Costanza con settimane di fila, Quante volte, Totali); ogni scheda ha il suo ordine, riquadri e singoli record spostabili con Personalizza
+2026-12-03 — Record: potenza media e NP più alte su tutta l’uscita; Quante volte con 100 miglia e più di 4 ore, sempre visibili
+2026-12-03 Discese (MTB/E-MTB): scheda accanto alla mappa, aggiunta da segmento Strava o a mano, archivio Discese in Analisi, riconoscimento sul GPS.
+2026-12-03 MTB/E-bike: pulsante «Escludi dati» nella pagina dell’uscita: salita (e potenza per le e-bike) esclusa da statistiche, record o entrambi.
+2026-12-03 Analisi: discese con ricerca, ordinamento e «Per Bike Park»; «Per città» in Archivio percorsi e Segmenti; nomi di gruppi, discese e segmenti modificabili (✎).
+2026-12-03 Salite salvate (tutti gli sport, classifiche separate Bici / E-bike / A piedi) con scheda in Analisi; numero di uscite per salita, discesa, segmento, percorso e città, con periodo; KOM/QOM dei segmenti salvati.
+2026-12-03 Conteggio per città: più attività nello stesso giorno contano una.
+2026-12-03 Analisi: salite, discese, segmenti e percorsi si aprono già raggruppati per città.
+2026-12-03 Dati e backup: pulsante per fermare / riattivare la lettura dei passaggi.
+2026-12-03 Attività: dal menu ⋯ si cambia il tipo di bici (strada, MTB, gravel, e-bike…).
+2026-12-03 Attività: il periodo nella barra non viene più tagliato (va a capo).
+2026-12-03 Attività: nei filtri minimo e massimo di distanza, dislivello e ore.
+2026-12-03 Salite e discese: sopra ogni tempo potenza media / NP e bici usata.
+2026-12-03 Attività: nei filtri «Ordina per» data, distanza, dislivello o durata, nei due versi.
+2026-12-03 Karoo: uscite abbinate a Strava anche con partenze oltre 5 minuti, se sovrapposte nel tempo e con distanza simile (entro 10%).
+2026-12-03 Indietro: la pagina torna com'era (punto, scheda, mappa); filtri e vista standard a ogni riapertura; aggiungendo/salvando salite e discese la lista resta dov'era.
+2026-12-03 Percorsi, segmenti, salite, discese per città: gruppi chiusi, si aprono toccando la città.
+2026-12-03 La bici si vede nei passaggi di segmenti, salite e discese e nella pagina uscita (letto tutto lo storico bici da Strava).
+2026-12-03 Segmenti: scheda sempre presente nell'uscita, con ＋ per aggiungere i tuoi segmenti; frecce ‹ › (1 secondo) su Inizio/Fine per salite, discese e segmenti; la mappa segue il punto corretto senza cambiare zoom.
+2026-12-03 Pulsante «Aggiorna segmenti da Strava» nella scheda Segmenti dell'uscita; gruppi per città senza catene (si uniscono solo città davvero entro 5 km tra loro); leggi-db.mjs per leggere il database.
+2026-12-03 Gruppi città: Varano, Pellegrino e Fornovo sempre insieme; Salsomaggiore, Noceto e Collecchio ognuno da solo.
+2026-12-03 Segmenti salvati che Strava non mette in un'uscita: l'app li cerca sul GPS dell'uscita e li aggiunge con la scritta «Dal GPS».
+2026-12-03 Analisi: rotolamento fuori asfalto secondo fondo e condizione (Liscio/Mosso/Tecnico), letta da OpenStreetMap o scelta a mano e salvata per segmento/percorso.
+2026-12-03 Analisi: avviso quando OpenStreetMap non indica la condizione del fondo (o non risponde).
+2026-12-03 Mappe: rotella e dito scorrono la pagina; i comandi della mappa si attivano con un clic/tocco sopra e si spengono cliccando fuori (o Esc).
+2026-12-03 Analisi: Fondo, Condizione e avviso spostati nel riquadro ⚙ delle impostazioni.
+2026-12-03 Analisi: nuova condizione «Poco mosso» (XC sterrato compatto 0,014).
+2026-12-03 Analisi: bici gravel, sterrato compatto «Liscio» 0,010 (era 0,012); «Poco mosso» di conseguenza 0,0132.
+2026-12-03 Analisi: i watt mostrati sono la media vera del percorso (anche in «Watt fissi» e «Tempo obiettivo»), non più la potenza di base.
+2026-12-03 Analisi: perdita trasmissione 2% (5% con «Fango»); casella «Dislivello (m)» salvata per segmento; XC sterrato compatto «Poco mosso» 0,0142, gravel «Liscio» 0,0102.
+2026-12-04 Analisi: Fondo «Asfalto», «Condizione asfalto» (Liscio/Ruvido +25%/Rovinato +60% rotolamento), percentuali del fondo con dato vero/presunto e fonte.
+2026-12-04 segmenti/salite/discese: archivio segmenti unico, ricerca a parole, passaggi compatti e apribili, tempo fermo/coasting, pulsante Considera pause / Senza pause, Apri in Analisi
+2026-12-04 passaggi: tocchi un tempo e la scheda mostra quel passaggio; «Oggi» solo se è oggi; l'uscita aperta resta nella pagina Attività finché non chiudi l'app
+2026-12-04 uscita: su desktop scheda Statistiche accanto alla mappa, aperta per prima
+2026-12-04 telefono: le schede (salite, segmenti, grafici…) sotto la mappa al posto del pulsante ＋
+2026-12-04 segmenti: tempi anche sui segmenti Strava dell'archivio (dai tuoi dati, riusa salite/discese); peso di quel periodo in ogni elenco dei passaggi
+2026-12-04 Analisi fondo: lettura veloce con Valhalla, dettagli Overpass in sottofondo (tolti 2 server guasti, attesa 90 s)
+2026-12-04 Analisi: «Torna ai miei dati» ripristina peso/FTP/watt invece di togliere il percorso
+2026-12-04 Analisi: meteo anche per le date passate; vento «A mano» (direzione e forza); orario del meteo corretto con l’ora legale
+2026-12-04 Analisi: dati del vento accanto alla scelta della zona (Meteo)
+2026-12-05 Salute: riquadri «Temperatura del polso nel sonno» e «Parametri vitali nel sonno»
+2026-12-05 Salute: parametri vitali con vista Giorno, corsie alto/tipico/basso, numeri anche sul mese
+2026-12-05 Salute: Body Battery (anello al posto di «ore in piedi», riquadro e pagina con giorno e ultimi 7 giorni)
+2026-12-05 Body Battery: riquadro di misura normale, linea morbida con sfumatura, vista Giorno/7/30/90 gg (senza oggi nei periodi)
+2026-12-05 Body Battery: numeri anche a 30/90 gg, linea del giorno più morbida
+2026-12-05 Body Battery: massimo, minimo e valore attuale sul grafico del giorno
+2026-12-05 Body Battery: linea colorata secondo lo stato (sonno, riposo, stress, attività)
+2026-12-05 Body Battery: sfumatura colorata per stato, punti massimo/minimo/attuale con numero
+2026-12-05 Salute: riquadro Body Battery con linea colorata e punti; riquadro Sonno di misura normale senza colonne
+2026-12-05 Anelli prima pagina: Body Battery al posto di «ore in piedi»; Salute: vista Giorno anche per Temperatura polso, oggi escluso dai periodi (settimana, mese, 7/30/90 gg…)
+2026-12-05 Salute: Body Battery, Parametri vitali e Temperatura polso con la stessa pagina del Sonno (Giorno…Confronta anni); riquadro Body Battery in fondo alla riga; anello colorato secondo il livello
+2026-12-05 Salute: i riquadri aprono la pagina sulla vista Giorno
+2026-12-05 Body Battery: periodi con colonne minimo–massimo colorate secondo il livello
+2026-12-05 Body Battery: anche «Ultimi 14 giorni» con le colonne colorate
+2026-12-05 Body Battery: colonne a tinta unita per fascia (come il Sonno)
+2026-12-05 Body Battery: colonne a pillola moderne con fondo leggero
+2026-12-05 Body Battery: colonne nello stile della barra del Sonno, in verticale
+2026-12-05 Body Battery: colonne più larghe
+2026-12-05 Anello Body Battery in prima pagina: scritta su due righe
+2026-12-05 Parametri vitali: grafico a corsie di nuovo alto giusto nella pagina standard
+2026-12-05 Salute: le pagine dei riquadri si aprono sempre sulla vista Giorno
+2026-12-05 Salute: i 4 anelli in una riga sul telefono
+2026-12-05 Salute: ordine Body Battery, Sonno, Frequenza cardiaca
+2026-12-05 Parametri vitali: sul telefono tutta la pagina in una schermata
+2026-12-05 Parametri vitali: senza cursore in Giorno/Settimana; linea morbida sui periodi lunghi (telefono da Mese, computer da Anno)
+2026-12-05 Salute: il periodo personalizzato propone la stessa durata dei riquadri (7/30/90 gg, 1 anno)
+2026-12-06 Barra del titolo (app web) scura col tema notte, chiara col tema giorno
+2026-12-06 Record di potenza: contano subito anche le uscite caricate da file (curva calcolata dal file), senza aspettare Strava
+2026-12-06 Record: anche la scheda 🏆 Record dell'uscita e i record di distanza/dislivello contano le uscite da file
+2026-12-06 Carica su Strava: invia un file FIT (Strava tiene la quota del file invece di ricalcolarla dalla mappa)
+2026-12-06 File caricati a mano su strava.com: l'app li collega da sola all'uscita Strava (partenza entro 2 min, durata e distanza simili)
+2026-12-06 Uscita: la scheda Disaccoppiamento diventa Cardio (FC media/max/min, battiti, Z2 in watt: quanti watt vale la tua Z2 di FC in ogni parte dell’uscita, con temperatura e correlazione, tratto per tratto, recupero cardiaco); punto fisso anche sul grafico del disaccoppiamento
+2026-12-06 Forma aerobica: riassunto cardio di ogni uscita (cardio/all), soglia aerobica stimata, watt a 150 bpm, suggerimenti e Z2 da accettare nella scheda Cardio, misuratore di potenza per uscita (⋯ → Misuratore di potenza), riquadro e pagina Forma aerobica in Salute, calcolo dello storico dal 1° marzo 2025
+2026-12-06 Uscita: «Indietro» torna all'elenco/calendario anche quando l'uscita è stata riaperta dal tasto Attività (prima tornava all'ultima pagina vista e il calendario non si riapriva)
+2026-12-06 Cardio: W a 150 bpm sempre (riquadro in alto e linea nel grafico minuto per minuto), linea sottile della FC nel grafico, grafico anche senza zone/FTP
+2026-12-06 Cardio: la linea W a 150 bpm e la Z2 in watt non dipendono più dall'FTP (minuti regolari sopra 40 W); uscite molto uniformi: 0,30 bpm/W tipici, affidabilità bassa
+2026-12-06 Cardio: colonna W a 150 bpm nella tabella Tratto per tratto
+2026-12-06 Cardio e Forma aerobica rifatte: tolta la stima della Z2 e della soglia; efficienza (EF, watt per battito sui minuti regolari) e deriva solo sulle uscite di fondo regolari (tipo di uscita, o ≥45 min, variabilità ≤1,10, intensità ≤0,80 dell'FTP se aggiornato da ≤6 settimane, ≤15% senza pedalare; oltre 25 °C a parte)
+2026-12-06 Forma aerobica: deriva mostrata per tutte le uscite (grigia con il motivo se non è di fondo regolare); media e riquadro solo con le uscite di fondo
+2026-12-07 Salute: nuovi riquadri Stress (0–100 dai battiti a riposo) e Tempo di recupero (ore, dagli sforzi), con pagine Giorno…Confronta anni (35-stressrec.js, calcolati in bbSim)
+2026-12-07 Prima pagina: anello «km a piedi» sostituito da Tempo di recupero
+2026-12-07 Anello Recupero: a 0 h mostra lo stress del giorno
+2026-12-07 Stress: scala più sensibile (100 al 20% della riserva cardiaca) e valore del giorno solo dalle ore da svegli
+2026-12-13 Record potenza 30 giorni: se nei 30 giorni prima nessuna uscita ha quella durata, la prima che la raggiunge è record (senza +)

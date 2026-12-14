@@ -1,0 +1,68 @@
+CONTESTO PER UNA NUOVA CHAT CON CLAUDE — app "SegheMentali.cc" (ex Contakm)
+Scritto il 25/11/2026. Incolla o allega questo file all'inizio della nuova chat.
+
+=== CHI SONO E COME VOGLIO LAVORARE ===
+- Sono Andrea, non sono un programmatore. Rispondimi in italiano, semplice, a passi numerati.
+- Prima di modificare codice chiedimi conferma; quando elenco richieste non fare niente finché non dico "vai".
+- Dammi comandi da copiare e incollare nel terminale (Linux, cartella sotto). Niente Claude in Chrome.
+
+=== L'APP ===
+- App web personale per bici e allenamento: Strava, componenti/usura bici, potenza, Analisi percorsi
+  (Komoot, Strava, RideWithGPS, GPX), Apple Salute via Health Auto Export, Karoo via intervals.icu.
+- Gira su Cloudflare: Worker "manutenzionebici" → https://manutenzionebici.andrea07pr.workers.dev
+  Database D1 "contakm" (binding DB). Segreti su Cloudflare (solo nomi): APP_PASSWORD, STRAVA_CLIENT_ID,
+  STRAVA_CLIENT_SECRET, INTERVALS_API_KEY, INTERVALS_ATHLETE_ID, HEALTH_TOKEN, RWGPS_API_KEY, RWGPS_AUTH_TOKEN.
+- I nomi interni "contakm" / "ck_" vanno lasciati così (i dati salvati dipendono da quelli).
+
+=== DOVE STA IL CODICE SUL MIO PC ===
+Cartella: /home/andrea07pr/Documenti/applicazioni/SegheMentali   (Linux, VS Code + Cline + Ollama locale)
+- src/app.html, src/style.css, src/js/01-…js … 28-…js (lo script diviso in 28 pezzi), src/shim.js, src/worker.js
+- build.js → crea dist/worker.js (quello pubblicato) e dist/seghementali.html
+- test/server.mjs → sito finto in locale (http://localhost:8787, password prova123, parte VUOTO)
+- backup.mjs → backup / lista / ripristino del database vero (usa wrangler, già collegato al mio account)
+- wrangler.toml + package.json → deploy con "npm run deploy"
+- .clinerules / .clineignore / LEGGIMI_PER_AI.md → istruzioni per Cline (leggi LEGGIMI_PER_AI.md per i dettagli)
+- La cartella è sotto git (versioni salvate).
+
+=== COMANDI DI TUTTI I GIORNI (dalla cartella dell'app) ===
+  cd /home/andrea07pr/Documenti/applicazioni/SegheMentali
+  node build.js                         → costruisce; deve stampare "OK — 28 pieces joined…"
+  npm run deploy                        → costruisce e pubblica su Cloudflare
+  node backup.mjs                       → backup completo in backups/backup-AAAA-MM-GG_HH-MM.sql
+  node backup.mjs lista                 → elenco backup (più nuovo in alto)
+  node backup.mjs ripristina NOME       → mostra cosa rimetterebbe (non cambia niente)
+  node backup.mjs ripristina NOME --conferma → ripristina davvero (prima fa da solo una copia "prima-del-ripristino-…")
+  git add -A && git commit -qm "descrizione" && echo SALVATO   → salva una versione del codice che funziona
+
+Prima di chiedere a Cline cose grosse:   node backup.mjs && git add -A && git commit -qm "prima di cline"
+
+=== SE CLINE ROMPE QUALCOSA (SALVATAGGIO) ===
+1) Codice rotto (build con errori, file strani):
+     git checkout -- . && git clean -fd src && node build.js
+   Torna all'ultima versione salvata con git. Se il sito online è già rotto: npm run deploy (ripubblica la versione buona).
+2) Sito online rotto e non so cosa fare: Cloudflare → Workers & Pages → manutenzionebici → Deployments →
+   versione di prima → ⋯ → Rollback.
+3) Dati spariti o sbagliati:
+     node backup.mjs lista
+     node backup.mjs ripristina NOME-DEL-BACKUP-BUONO          (controlla che i numeri siano grandi)
+     node backup.mjs ripristina NOME-DEL-BACKUP-BUONO --conferma
+   Un backup BUONO pesa diversi MB (il 25/11 era 4,4 MB, 296 elementi: backup-2026-11-25_01-25.sql).
+   Quelli da ~0,4 MB sono di quando i dati erano spariti: stanno in backups/scartati-vuoti/, NON usarli.
+   Dopo un ripristino: Ctrl+Shift+R sul sito; se Strava è scollegato premi "Collega Strava".
+4) Controllare cosa c'è online:
+     curl -s https://manutenzionebici.andrea07pr.workers.dev/login | grep -o "<title>[^<]*</title>"
+   deve mostrare SegheMentali.cc.
+
+=== COSE GIÀ SUCCESSE (per non ripeterle) ===
+- 25/11 notte: Cline ha distrutto src/ provando a cambiare il logo → risolto con git checkout.
+  Loghi/immagini NON vanno fatti con Cline: vanno messi dentro il codice (l'app non legge immagini da cartelle).
+- 25/11 notte: importando un backup JSON quasi vuoto (con "svuota") sono spariti i dati → recuperati con
+  backup.mjs dal file contakm-before-restore-2026-11-25_0038.sql.
+- Il ripristino D1 dava "SQLITE_TOOBIG": backup.mjs ora spezza gli elementi grandi, funziona.
+- "run local test" con Cline: il server non finisce mai; meglio avviarlo io con  node test/server.mjs
+  e per vedere i dati importare un backup .json da http://localhost:8787/import.
+- Il tasto "⤒ Importa backup (JSON)" è in Bici → Archivio (pagina /import del sito).
+
+=== IDEE NON ANCORA FATTE ===
+Tasto "Crea percorso su Strava"; pagina /aggiorna per pubblicare dal telefono; confronto di due uscite;
+Body Battery stile Garmin; Training Readiness.

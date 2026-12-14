@@ -1,0 +1,4 @@
+dist/
+backups/
+node_modules/
+.git/

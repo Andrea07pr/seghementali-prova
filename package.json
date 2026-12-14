@@ -1,0 +1,28 @@
+{
+  "name": "seghementali-prova",
+  "version": "1.0.0",
+  "description": "TEST COPY of SegheMentali.cc (worker seghementali-prova)",
+  "main": "build.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node build.js && node test/smoke.mjs",
+    "deploy": "node deploy.js",
+    "local": "node build.js && node test/server.mjs",
+    "prova": "pkill -xf 'node test/server.mjs'; sleep 1; node build.js && node test/server.mjs",
+    "fake-salute": "node test/fake-health.mjs",
+    "backup": "node backup.mjs",
+    "backup-lista": "node backup.mjs lista"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261127.1": true
+  }
+}

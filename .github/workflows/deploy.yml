@@ -1,7 +1,8 @@
 name: Deploy seghementali-prova (test copy only)
-# Push-triggering is OFF on purpose (Andrea, 2026-12-14): this runs only when started by hand
-# from the Actions tab. To turn on auto-deploy later, add under "on:":  push: { branches: [main] }
+# Auto-deploy ON (Andrea, 2026-12-14): runs on every push to main, or by hand from the Actions tab.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 jobs:
   deploy:

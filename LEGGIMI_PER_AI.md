@@ -80,3 +80,12 @@ Code style: plain JavaScript, no framework, no libraries. Global state object `S
 - `node backup.mjs lista` → list, newest first. Old `.json` backups are restored from the site page `/import` (button «⤒ Importa backup (JSON)» in Bici → Archivio).
 - `node backup.mjs ripristina <file|ultimo>` shows what would happen; add `--conferma` to really do it. It first makes a safety backup `prima-del-ripristino-…`. Restore overwrites saved items, keeps newer ones, never restores the Strava login.
 - Deploy: `npm run deploy` (wrangler.toml → dist/worker.js, D1 binding DB = contakm, keep_vars).
+
+## Do it yourself first
+<!-- Claude 2026-12-16: added at Andrea's request. -->
+
+- Do everything you can with your own access, without asking whether you should. Check what access you really have (Cloudflare connector, GitHub, APIs, tokens) before asking Andrea to tap or run anything.
+- Andrea's OK is still needed for: changes, sync, and deploy.
+- Just do and report: checking setup and branches, reading build logs, verifying the live version, tags, changelog entries, fixing docs. Where an older rule is stricter about these, this section wins.
+- Ask Andrea only for steps that truly need his account or authorization, show why only he can do them, and give the exact taps.
+- Secrets rules and the free-plan rule are unchanged.

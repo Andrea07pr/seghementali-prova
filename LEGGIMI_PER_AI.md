@@ -89,3 +89,9 @@ Code style: plain JavaScript, no framework, no libraries. Global state object `S
 - Just do and report: checking setup and branches, reading build logs, verifying the live version, tags, changelog entries, fixing docs. Where an older rule is stricter about these, this section wins.
 - Ask Andrea only for steps that truly need his account or authorization, show why only he can do them, and give the exact taps.
 - Secrets rules and the free-plan rule are unchanged.
+
+## Database reads: never scan a growing history (Andrea, 2026-12-16)
+- Every query on a table that grows (readings, logs, history) must use an index and read only the rows it needs: a time range or `ORDER BY ... DESC LIMIT`, never the whole history.
+- No `COUNT(*)`, `GROUP BY` or `LIKE 'x%'` over such a table on a timer or page load: use an index range, or save the result and update it.
+- New or changed query: check it with `EXPLAIN QUERY PLAN` (it must say SEARCH, not SCAN) and say how many rows it reads and how often it runs.
+- D1 free limits are per account, shared by all projects: 5 million rows read and 100,000 written per day.
